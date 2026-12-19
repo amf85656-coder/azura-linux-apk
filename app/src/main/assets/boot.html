@@ -31,8 +31,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 24px 18px;
-            overflow: hidden;
+            padding: 20px 16px;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
         body::before {
             content: "";
@@ -75,8 +76,8 @@
         }
         @keyframes blink { 50% { opacity: .35; } }
         .logo {
-            margin: 22px 0 6px;
-            font: 900 clamp(38px, 12vw, 58px)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            margin: 18px 0 4px;
+            font: 900 clamp(34px, 11vw, 54px)/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             letter-spacing: .14em;
             color: #fff;
             text-shadow: 0 0 10px var(--green), 0 0 34px rgba(0, 255, 156, .55);
@@ -84,7 +85,7 @@
         }
         .logo span {
             display: block;
-            margin-top: 8px;
+            margin-top: 7px;
             font-size: .42em;
             letter-spacing: .42em;
             color: var(--green);
@@ -94,7 +95,7 @@
             to { text-shadow: 0 0 14px var(--cyan), 0 0 44px rgba(0, 255, 156, .7); }
         }
         .sub {
-            margin: 0 0 24px;
+            margin: 0 0 18px;
             color: var(--muted);
             font: 600 10px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             letter-spacing: .26em;
@@ -102,19 +103,19 @@
         }
         .panel {
             text-align: left;
-            padding: 16px;
+            padding: 13px 15px;
             border: 1px solid rgba(0, 255, 156, .2);
             border-radius: 16px;
             background: linear-gradient(165deg, rgba(8, 24, 18, .92), rgba(3, 8, 7, .96));
             box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 40px rgba(0, 255, 156, .06);
-            font: 600 12px/1.9 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font: 600 11px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
         .line { color: #9dc6b6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .line b { color: var(--green); font-weight: 800; }
         .line.dim { color: #658176; }
         .bar {
             height: 4px;
-            margin-top: 14px;
+            margin-top: 10px;
             border-radius: 999px;
             background: rgba(0, 255, 156, .12);
             overflow: hidden;
@@ -132,8 +133,101 @@
             0% { transform: translateX(-110%); }
             100% { transform: translateX(350%); }
         }
+        .code-panel {
+            margin-top: 12px;
+            text-align: left;
+            border: 1px solid rgba(0, 217, 255, .2);
+            border-radius: 16px;
+            background: linear-gradient(170deg, rgba(5, 15, 20, .96), rgba(2, 6, 9, .98));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .45), 0 0 34px rgba(0, 217, 255, .05);
+            overflow: hidden;
+        }
+        .code-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(0, 255, 156, .12);
+            background: rgba(0, 255, 156, .035);
+            font: 700 9px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: .12em;
+            color: #648579;
+        }
+        .code-dots { display: inline-flex; gap: 4px; }
+        .code-dots i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1f3b32;
+        }
+        .code-dots i:nth-child(1) { background: #ff5f56; }
+        .code-dots i:nth-child(2) { background: #ffbd2e; }
+        .code-dots i:nth-child(3) { background: #27c93f; }
+        .code-path { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .code-lang {
+            color: var(--cyan);
+            text-shadow: 0 0 8px rgba(0, 217, 255, .45);
+            white-space: nowrap;
+        }
+        .code-body {
+            min-height: 132px;
+            padding: 9px 11px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .code-line {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            min-width: 0;
+            opacity: 0;
+            transform: translateX(-7px);
+            animation: codeIn .28s ease forwards;
+            font: 600 10px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        @keyframes codeIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .code-line .tag {
+            flex: 0 0 48px;
+            font-size: 8.5px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            opacity: .95;
+        }
+        .code-line code {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #b9d9cc;
+        }
+        .code-line.cpp .tag { color: #ff8a65; }
+        .code-line.py .tag { color: #ffd54f; }
+        .code-line.rs .tag { color: #ff7043; }
+        .code-line.js .tag { color: #ffd600; }
+        .code-line.go .tag { color: #4dd0e1; }
+        .code-line.sh .tag { color: #00ff9c; }
+        .code-line.cpp code { color: #d7c3b8; }
+        .code-line.py code { color: #cfc6a8; }
+        .code-line.rs code { color: #d6bfb7; }
+        .code-line.js code { color: #d2cfa0; }
+        .code-line.go code { color: #b4d8de; }
+        .code-line.sh code { color: #b5e8cf; }
+        .cursor {
+            display: inline-block;
+            width: 6px;
+            height: 10px;
+            margin-left: 2px;
+            vertical-align: -1px;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: blink .8s steps(2) infinite;
+        }
         .hint {
-            margin: 16px 0 0;
+            margin: 14px 0 0;
             color: #58756a;
             font: 600 9px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             letter-spacing: .22em;
@@ -153,7 +247,115 @@
             <div class="line dim">[BOOT] Menyiapkan antarmuka Azura...</div>
             <div class="bar"><i></i></div>
         </section>
+        <section class="code-panel" aria-label="Animasi kode campuran">
+            <div class="code-head">
+                <span class="code-dots"><i></i><i></i><i></i></span>
+                <span class="code-path">azura@termux:~/linux</span>
+                <span class="code-lang" id="codeLang">MIXED // 6 LANG</span>
+            </div>
+            <div class="code-body" id="codeBody">
+                <div class="code-line cpp"><span class="tag">C++</span><code>std::vector&lt;int&gt; ports = scan(target, 1, 65535);</code></div>
+                <div class="code-line py"><span class="tag">Python</span><code>for user, pw in product(users, words): hydra(user, pw)</code></div>
+                <div class="code-line rs"><span class="tag">Rust</span><code>let report = nmap::scan(&amp;target)?.json()?;</code></div>
+                <div class="code-line js"><span class="tag">JS</span><code>const res = await fetch('/api/linux-tools');</code></div>
+                <div class="code-line go"><span class="tag">Go</span><code>ctx, cancel := context.WithTimeout(ctx, 30*time.Second)</code></div>
+                <div class="code-line sh"><span class="tag">Bash</span><code>proot-distro login ubuntu -- bash -lc "$TOOL $ARGS"</code></div>
+            </div>
+        </section>
         <p class="hint">Memulai sesi operator</p>
     </main>
+    <script>
+        (function () {
+            var frames = [
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'std::vector<int> ports = scan(target, 1, 65535);' },
+                    { lang: 'Python', cls: 'py', code: 'for user, pw in product(users, words): hydra(user, pw)' },
+                    { lang: 'Rust', cls: 'rs', code: 'let report = nmap::scan(&target)?.json()?;' },
+                    { lang: 'JS', cls: 'js', code: "const res = await fetch('/api/linux-tools');" },
+                    { lang: 'Go', cls: 'go', code: 'ctx, cancel := context.WithTimeout(ctx, 30*time.Second)' },
+                    { lang: 'Bash', cls: 'sh', code: 'proot-distro login ubuntu -- bash -lc "$TOOL $ARGS"' }
+                ],
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'fmt::print("[+] open port {}\\n", port);' },
+                    { lang: 'Python', cls: 'py', code: 'resp = requests.get(url, timeout=3); print(resp.status)' },
+                    { lang: 'Rust', cls: 'rs', code: 'Command::new("sqlmap").args(["-u", &url, "--batch"]).status()?;' },
+                    { lang: 'JS', cls: 'js', code: 'const { tools } = await res.json(); render(tools);' },
+                    { lang: 'Go', cls: 'go', code: 'go func() { defer wg.Done(); nuclei.Scan(target) }()' },
+                    { lang: 'Bash', cls: 'sh', code: 'nmap -sV -T4 -p- "$TARGET" | tee ~/scan.txt' }
+                ],
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'for (const auto& host : hosts) probe(host);' },
+                    { lang: 'Python', cls: 'py', code: 'profiles = maigret.search(username, timeout=3)' },
+                    { lang: 'Rust', cls: 'rs', code: 'let body = reqwest::get(url).await?.text().await?;' },
+                    { lang: 'JS', cls: 'js', code: "stream.addEventListener('message', e => appendLine(e.data));" },
+                    { lang: 'Go', cls: 'go', code: 'if err := subfinder.Run(ctx, domain, os.Stdout); err != nil {}' },
+                    { lang: 'Bash', cls: 'sh', code: 'for c in nmap sqlmap nuclei hydra msfconsole; do command -v $c; done' }
+                ],
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'uint64_t h = fnv1a(data.data(), data.size());' },
+                    { lang: 'Python', cls: 'py', code: 'with open(wordlist) as f: [check(line) for line in f]' },
+                    { lang: 'Rust', cls: 'rs', code: 'for line in wordlist.lines() { if crack(line) { break; } }' },
+                    { lang: 'JS', cls: 'js', code: 'const ctrl = new AbortController(); signal: ctrl.signal' },
+                    { lang: 'Go', cls: 'go', code: 'hashcat.Run(ctx, "-m", "0", "-a", "0", hash, wordlist)' },
+                    { lang: 'Bash', cls: 'sh', code: 'curl -s "$DASHBOARD/api/linux-tools" | jq ".count"' }
+                ],
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'ssize_t n = recv(sock, buf, sizeof(buf), 0);' },
+                    { lang: 'Python', cls: 'py', code: 'sock = socket.socket(); sock.settimeout(1.5); sock.connect((ip, port))' },
+                    { lang: 'Rust', cls: 'rs', code: 'let mut buf = String::new(); stdin().read_line(&mut buf)?;' },
+                    { lang: 'JS', cls: 'js', code: "window.setConnectStatus && window.setConnectStatus('Ready');" },
+                    { lang: 'Go', cls: 'go', code: 'if err := httpx.Probe(ctx, target); err != nil { log.Fatal(err) }' },
+                    { lang: 'Bash', cls: 'sh', code: 'ttyd -p 7681 -W bash & python3 server.py &' }
+                ],
+                [
+                    { lang: 'C++', cls: 'cpp', code: 'pcap_loop(handle, 5, packet_cb, nullptr);' },
+                    { lang: 'Python', cls: 'py', code: 'payload = {"tool": "nmap", "args": "-sV 127.0.0.1"}' },
+                    { lang: 'Rust', cls: 'rs', code: 'tokio::spawn(async move { proxy::serve(addr).await });' },
+                    { lang: 'JS', cls: 'js', code: "await fetch('/api/run-linux', { method: 'POST', body });" },
+                    { lang: 'Go', cls: 'go', code: 'masscan.Scan(target, ports, 1000)' },
+                    { lang: 'Bash', cls: 'sh', code: 'hydra -l admin -P wordlist.txt ssh://127.0.0.1' }
+                ]
+            ];
+            var body = document.getElementById('codeBody');
+            var langLabel = document.getElementById('codeLang');
+            var index = 0;
+            if (!body) return;
+
+            function renderFrame(frameIndex) {
+                var frame = frames[frameIndex % frames.length];
+                body.innerHTML = '';
+                frame.forEach(function (item, i) {
+                    var row = document.createElement('div');
+                    row.className = 'code-line ' + item.cls;
+                    row.style.animationDelay = (i * 50) + 'ms';
+                    var tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.textContent = item.lang;
+                    var code = document.createElement('code');
+                    code.textContent = item.code;
+                    if (i === frame.length - 1) {
+                        var cursor = document.createElement('span');
+                        cursor.className = 'cursor';
+                        row.appendChild(tag);
+                        row.appendChild(code);
+                        row.appendChild(cursor);
+                    } else {
+                        row.appendChild(tag);
+                        row.appendChild(code);
+                    }
+                    body.appendChild(row);
+                });
+                if (langLabel) {
+                    langLabel.textContent = 'MIXED // ' + frame.length + ' LANG';
+                }
+            }
+
+            renderFrame(0);
+            setInterval(function () {
+                index = (index + 1) % frames.length;
+                renderFrame(index);
+            }, 1100);
+        })();
+    </script>
 </body>
 </html>

@@ -5,12 +5,13 @@ APK WebView native Kotlin untuk Azura Linux: dasbor Flask Azura (`:5000`) dan te
 - Package / namespace: `com.r9k.azuralinux`
 - Label: **Azura Linux**
 - Version: `1.0` (versionCode 1)
-- minSdk: 24
+- minSdk: 26
 - compileSdk / targetSdk: 34
 - Kotlin: 2.0.21
 - Android Gradle Plugin: 8.5.2
 - Gradle: 8.7
 - JDK: 17
+- Ikon adaptif neon hexagon + prompt `>_` (foreground, monochrome, background)
 
 ## Fitur
 
@@ -18,7 +19,7 @@ APK WebView native Kotlin untuk Azura Linux: dasbor Flask Azura (`:5000`) dan te
 - `goBoot`, `goConnect`, `goOffline`, `goDashboard`.
 - Memeriksa `http://127.0.0.1:5000/` dan `http://127.0.0.1:7681/` dengan `HttpURLConnection`.
 - 3 retry dengan jeda 1,2 detik per percobaan.
-- Halaman aset: `boot.html`, `connect.html`, `offline.html`.
+- Halaman aset: `boot.html` (animasi kode campuran C++, Python, Rust, JS, Go, Bash), `connect.html`, `offline.html`.
 - `AndroidBridge` untuk `openTermux()` dan `retry()`.
 - Handler skema `azura://open-termux` dan `azura://retry` (bridge JS + `WebViewClient`).
 - WebView fullscreen dengan JavaScript, DOM storage, dan cleartext HTTP untuk layanan lokal.
@@ -33,7 +34,7 @@ Workflow: **Build Azura Linux APK** (`.github/workflows/build.yml`).
 4. Setelah selesai, unduh artifact **azura-linux-apk**.
 5. Ekstrak untuk mendapatkan `app-debug.apk`.
 
-Workflow memakai `ubuntu-latest`, JDK 17 (Temurin), `ANDROID_HOME` dan `ANDROID_SDK_ROOT` di `/usr/local/lib/android/sdk`, Gradle 8.7, dan perintah `gradle :app:assembleDebug --no-daemon`. Workflow tidak memakai `android-actions/setup-android@v3`.
+Workflow memakai `ubuntu-latest`, JDK 17 (Temurin), `ANDROID_HOME` dan `ANDROID_SDK_ROOT` di `/usr/local/lib/android/sdk`, `gradle/actions/setup-gradle@v3` dengan Gradle 8.7, dan perintah `gradle :app:assembleDebug --no-daemon`. Workflow tidak memakai `android-actions/setup-android@v3`.
 
 ## Rilis
 
@@ -52,4 +53,5 @@ Workflow memakai `ubuntu-latest`, JDK 17 (Temurin), `ANDROID_HOME` dan `ANDROID_
 3. Install `AzuraLinux.apk`.
 4. Buka **Azura Linux**; aplikasi akan melewati boot, memeriksa layanan lokal, lalu membuka dasbor Azura di `http://127.0.0.1:5000/`.
 5. Pilih kategori **LINUX** lalu tile **Terminal Linux** untuk membuka terminal Ubuntu layar penuh di `http://127.0.0.1:7681/`.
-6. Jika muncul halaman offline, tekan **BUKA TERMUX**, jalankan `bash ~/start-linux.sh`, kembali ke aplikasi, lalu tekan **COBA LAGI**.
+6. Pilih kategori **LINUX TOOLS** untuk menjalankan tool Linux (nmap, sqlmap, nikto, nuclei, hydra, msfconsole, dll) langsung di dalam proot Ubuntu dengan streaming output.
+7. Jika muncul halaman offline, tekan **BUKA TERMUX**, jalankan `bash ~/start-linux.sh`, kembali ke aplikasi, lalu tekan **COBA LAGI**.
