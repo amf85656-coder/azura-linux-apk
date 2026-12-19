@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AZURA LINUX — OFFLINE</title>
+    <style>
+        :root {
+            --bg: #04070a;
+            --card: #08130f;
+            --border: rgba(0, 255, 156, .2);
+            --green: #00ff9c;
+            --cyan: #00d9ff;
+            --danger: #ff4d6d;
+            --amber: #ffb020;
+            --text: #d7ebe2;
+            --muted: #7d9c90;
+        }
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background:
+                radial-gradient(700px 420px at 50% 0%, rgba(255, 77, 109, .12), transparent 70%),
+                radial-gradient(600px 400px at 100% 100%, rgba(0, 217, 255, .07), transparent 70%),
+                var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px max(24px, env(safe-area-inset-bottom));
+        }
+        .card {
+            width: 100%;
+            max-width: 460px;
+            padding: 26px 22px 22px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(165deg, rgba(8, 24, 18, .95), rgba(3, 8, 7, .98));
+            box-shadow: 0 28px 70px rgba(0, 0, 0, .5), 0 0 40px rgba(0, 255, 156, .06);
+        }
+        .icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--danger);
+            background: rgba(255, 77, 109, .12);
+            border: 1px solid rgba(255, 77, 109, .4);
+            box-shadow: 0 0 24px rgba(255, 77, 109, .14);
+        }
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+            font: 900 21px/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: .12em;
+            color: var(--danger);
+        }
+        .sub {
+            margin: 0 0 22px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+        .sub strong { color: #b7d6c9; }
+        .steps {
+            padding: 15px 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(0, 15, 10, .55);
+        }
+        .steps h2 {
+            margin: 0 0 10px;
+            font: 800 10px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+        .steps ol {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--text);
+            font-size: 13.5px;
+            line-height: 1.75;
+        }
+        .steps li + li { margin-top: 8px; }
+        .steps code {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #020617;
+            border: 1px solid #163228;
+            color: #7dd3fc;
+            font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            word-break: break-all;
+        }
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .6px;
+            text-decoration: none;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            color: #03110b;
+            box-shadow: 0 0 22px rgba(0, 255, 156, .18);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border-color: rgba(0, 255, 156, .32);
+        }
+        .btn:active { transform: translateY(1px); }
+        .foot {
+            margin: 16px 0 0;
+            text-align: center;
+            color: #5e7c70;
+            font: 600 9px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+        @media (max-width: 360px) {
+            .actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon" aria-hidden="true">!</div>
+        <h1>AZURA LINUX OFFLINE</h1>
+        <p class="sub">Tidak dapat terhubung ke layanan lokal <strong>127.0.0.1:5000</strong> (Flask) atau <strong>127.0.0.1:7681</strong> (ttyd Ubuntu).</p>
+
+        <section class="steps">
+            <h2>Langkah menjalankan server</h2>
+            <ol>
+                <li>Buka aplikasi <strong>Termux</strong>.</li>
+                <li>Jika baru pertama kali, jalankan setup:
+                    <br><code>bash ~/setup-azura-linux.sh</code>
+                </li>
+                <li>Nyalakan Ubuntu proot + ttyd + Flask:
+                    <br><code>bash ~/start-linux.sh</code>
+                </li>
+                <li>Tunggu sampai ttyd :7681 dan Flask :5000 melaporkan <strong>HTTP 200</strong>, lalu kembali dan tekan <strong>COBA LAGI</strong>.</li>
+            </ol>
+        </section>
+
+        <div class="actions">
+            <a class="btn btn-primary" href="azura://open-termux" onclick="return invoke(event, 'openTermux')">BUKA TERMUX</a>
+            <a class="btn btn-secondary" href="azura://retry" onclick="return invoke(event, 'retry')">COBA LAGI</a>
+        </div>
+
+        <p class="foot">Azura Linux v1.0 &bull; 127.0.0.1:7681 / :5000</p>
+    </main>
+
+    <script>
+        function invoke(event, method) {
+            if (window.AndroidBridge && typeof window.AndroidBridge[method] === 'function') {
+                event.preventDefault();
+                window.AndroidBridge[method]();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

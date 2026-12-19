@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Monochrome shield outline -->
+    <path
+        android:pathData="M54,24 L80,39 L80,69 L54,84 L28,69 L28,39 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round" />
+
+    <!-- Circuit ticks -->
+    <path
+        android:pathData="M23,31 L19,27 M23,54 L18.5,54 M23,62 L20,62 M85,46 L89,46 M85,54 L89.5,54 M85,62 L88,62 M33,79 L29,83 M75,79 L79,83 M23,46 L19,46 M23,38 L20,35 M85,38 L89,34 M85,30 L88,27 M38,25 L35,21 M70,25 L73,21"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Terminal titlebar dots -->
+    <path
+        android:pathData="M37.4,35 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M43.4,35 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M49.4,35 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- Terminal prompt >_ -->
+    <path
+        android:pathData="M42,46 L50,54 L42,62"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M55,62 L65,62"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round" />
+</vector>
