@@ -4,7 +4,7 @@ APK WebView native Kotlin untuk Azura Linux: dasbor Flask Azura (`:5000`) dan te
 
 - Package / namespace: `com.r9k.azuralinux`
 - Label: **Azura Linux**
-- Version: `1.0` (versionCode 1)
+- Version: `2.0` (versionCode 2)
 - minSdk: 26
 - compileSdk / targetSdk: 34
 - Kotlin: 2.0.21
@@ -38,6 +38,7 @@ Workflow memakai `ubuntu-latest`, JDK 17 (Temurin), `ANDROID_HOME` dan `ANDROID_
 
 ## Rilis
 
+- APK v2.0: https://github.com/amf85656-coder/azura-linux-apk/releases/download/v2.0/AzuraLinux.apk
 - APK v1.0: https://github.com/amf85656-coder/azura-linux-apk/releases/download/v1.0/AzuraLinux.apk
 - Server & dashboard: https://github.com/amf85656-coder/azura-linux
 
